@@ -29,6 +29,18 @@ Some prompts to answer:
 
 You can include a simple diagram or bullet list if helpful.
 
+The system works by simply calcualting all the points from each category of songs and order them in chronological order. The songs with the most points (on top of the lists) are are a good match for the users preferences. When we talk about "Songs" used in the system, the features include, genre, mood, speed(bpm), energy. The UserProfile would store users prefered music characteristics such as, favorite genre, pefered mood, preferred energy level, and prefered BPM. As for the Recommender computes a score for each songs by comparing its features to the users preferences. For instance, if genre matchs users favorite genre, the song earns points. If the mood matches, it earns additional points. And for energy and temp, the recommender checks how close the songs value are to the useres prefered values. Songs with values closer to the uisers preferences recieve higher scores, while songs that are farther away recieve fewer points.
+
+Finalized algorithm recipe:
+  - Each song starts at 0
+
+  Scoring rules:
+    - +2 points if the genre matches
+    - 1.0 points if the mo of matches users prefered song
+    and add energy points by taking the songs energy and subtracting that by the targets energy/oii. the score thats closer to the users prefered energy recieves higher scores. 
+
+Bias
+- this recommender give the most points to genre and this allows a song whith the correct genre might rank higher with better mood and energy. Since the takeing only 3 factors. The recommender will not show the most accurate results.                                                                                                                                                                                                                                                                                                                                             
 ---
 
 ## Getting Started
