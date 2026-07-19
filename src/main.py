@@ -9,40 +9,42 @@ You will implement the functions in recommender.py:
 - recommend_songs
 """
 
-from src.recommender import load_songs, recommend_songs
+from recommender import load_songs, recommend_songs
 
 
 def main() -> None:
     songs = load_songs("data/songs.csv") 
     print("Loaded songs:", len(songs))
     # Starter example profile
-    user_prefs = {"genre": "pop", "mood": "happy", "energy": 0.8}
+    profiles = [
+        {
+            "name": "High-Energy Pop",
+            "genre": "pop",
+            "mood": "happy",
+            "energy": 0.7
+        },
+        {
+            "name": "Chill Lofi",
+            "genre": "lofi",
+            "mood": "chill",
+            "energy": 0.3
+        },
+        {
+            "name": "Deep Intense Rock",
+            "genre": "rock",
+            "mood": "intense",
+            "energy": 0.95
+        }
+    ]
+    
+    for profile in profiles:
+        print(f"\n===== {profile['name']} =====")
 
-    recommendations = recommend_songs(user_prefs, songs, k=5)
+        recommendations = recommend_songs(profile, songs, k=5)
 
-    profile_str = ", ".join(f"{key}={value}" for key, value in user_prefs.items())
-    print(f"\nUser profile: {profile_str}")
-
-    print("\n" + "=" * 44)
-    print("  TOP RECOMMENDATIONS")
-    print("=" * 44)
-
-    for rank, rec in enumerate(recommendations, start=1):
-        # Each item is (song, score, explanation), where explanation
-        # is a comma-separated string of the reasons the scorer produced.
-        song, score, explanation = rec
-        reasons = explanation.split(", ") if explanation else []
-
-        print(f"\n{rank}. {song['title']}  —  {song['artist']}")
-        print(f"   Score: {score:.2f}")
-        print("   Reasons:")
-        if reasons:
-            for reason in reasons:
-                print(f"     • {reason}")
-        else:
-            print("     • (no matching criteria)")
-
-    print("\n" + "=" * 44)
+        for song, score, explanation in recommendations:
+            print(f"{song['title']} ({score:.2f})")
+            print(f"Reasons: {explanation}")
 
 
 if __name__ == "__main__":

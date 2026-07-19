@@ -124,6 +124,47 @@ User profile: genre=pop, mood=happy, energy=0.8
 ============================================
 ```
 
+
+```
+phase 4 step 1:
+
+===== High-Energy Pop =====
+Sunrise City (3.92)
+Reasons: Genre match (+2.0), Mood match (+1.0), Energy similarity (+0.92)
+Gym Hero (2.97)
+Reasons: Genre match (+2.0), Energy similarity (+0.97)
+Rooftop Lights (1.86)
+Reasons: Mood match (+1.0), Energy similarity (+0.86)
+Storm Runner (0.99)
+Reasons: Energy similarity (+0.99)
+Pulse Reactor (0.95)
+Reasons: Energy similarity (+0.95)
+
+===== Chill Lofi =====
+Library Rain (3.95)
+Reasons: Genre match (+2.0), Mood match (+1.0), Energy similarity (+0.95)
+Midnight Coding (3.88)
+Reasons: Genre match (+2.0), Mood match (+1.0), Energy similarity (+0.88)
+Focus Flow (2.90)
+Reasons: Genre match (+2.0), Energy similarity (+0.90)
+Spacewalk Thoughts (1.98)
+Reasons: Mood match (+1.0), Energy similarity (+0.98)
+Moonlit Sonata Drift (0.94)
+Reasons: Energy similarity (+0.94)
+
+===== Deep Intense Rock =====
+Storm Runner (3.96)
+Reasons: Genre match (+2.0), Mood match (+1.0), Energy similarity (+0.96)
+Gym Hero (1.98)
+Reasons: Mood match (+1.0), Energy similarity (+0.98)
+Pulse Reactor (1.00)
+Reasons: Energy similarity (+1.00)
+Iron Verdict (0.98)
+Reasons: Energy similarity (+0.98)
+Sunrise City (0.87)
+Reasons: Energy similarity (+0.87)
+```
+
 **Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->
 
 ---
@@ -149,6 +190,8 @@ Examples:
 - It might over favor one genre or mood
 
 You will go deeper on this in your model card.
+
+- One weakness I discovered during this experient is that it only considered genre,mood, and energy scoring features in this app. It disregards like the tempo, acusticness and artist types are ignored even thorugh they need to be taken into account to the type of musics playing. This can cause the same songs to be recommended repeatedly and reduce the diversity of recommendation of songs. Additionally, if one genre has more sonfs then the other, the user wil most lilkely recieve recommendtion in the genre creating a "filter bubble".
 
 ---
 
